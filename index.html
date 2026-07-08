@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CampusHub</title>
+<link rel="stylesheet" href="style.css"/>
+<meta name="description" content="CampusHub is the multi-tenant operating system for universities, colleges, teachers and students. Attendance, marks, timetables, fees and notices — one living ecosystem in your pocket."/>
+<meta property="og:title" content="CampusHub — The Operating System for University Life"/>
+<meta property="og:description" content="One app. Your entire university. Attendance, marks, timetables, fees and notices in real time."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235B7CFF'/%3E%3Cstop offset='1' stop-color='%232DE0C8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060A14'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' fill='url(%23g)' text-anchor='middle'%3ECH%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- preloader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">Campus<span>Hub</span></div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<div class="grain"></div>
+<div class="spotlight" id="spotlight"></div>
+<div class="progress" id="progress"></div>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <a class="nav-logo" href="#top">
+    <span class="nav-cube">CH</span>
+    <span class="nav-word">Campus<em>Hub</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#roles">Platform</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-to-use">How to Use</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-guide" href="#access">
+    <span class="guide-dot"></span>
+    User Guide
+  </a>
+  <a class="nav-cta" href="#android-apk">Get the App</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#roles">Platform</a>
+  <a href="#features">Features</a>
+  <a href="#how-to-use">How to Use</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#access" style="color:var(--teal)">Get the App →</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="stars"></canvas>
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-inner">
+    <span class="hero-badge"><span class="dot"></span> Connecting University Life</span>
+    <h1>
+      <span class="line"><span>One Platform.</span></span>
+      <span class="line"><span><span class="g">Every Campus.</span></span></span>
+    </h1>
+    <p class="hero-sub">Replace Paper Registers, Marksheets &amp; Notice Boards With a Live Digital System. Built for <b>Universities, Colleges, Teachers &amp; Students</b>. One Multi-Tenant Ecosystem that Runs Your Whole Campus in Real Time.</p>
+    <div class="hero-ctas">
+      <a class="btn-hero" href="#access">Get CampusHub
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn-ghost" href="#roles">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+        See it in Motion
+      </a>
+    </div>
+  </div>
+
+  <!-- floating 3D phones -->
+  <div class="stage" id="stage">
+    <div class="stage-glow"></div>
+    <div class="chip c1"><span class="ic">✓</span><div>96% Attendance<small>Auto-Tracked Daily</small></div></div>
+    <div class="chip c2"><span class="ic">🔔</span><div>Notice Pushed<small>2,500 Students · Instant</small></div></div>
+    <div class="chip c3"><span class="ic">₹</span><div>Invoice Paid<small>Razorpay · Auto-Billing</small></div></div>
+    <div class="chip c4"><span class="ic">📊</span><div>Marks Imported<small>Bulk CSV · 0 Errors</small></div></div>
+
+    <div class="ph p1" data-depth="34"><div class="float"><div class="device"><div class="scr">
+      <img src="Attendance-IMG/Login/APP_Login_Page.jpg" alt="CampusHub login" fetchpriority="high"/>
+    </div></div></div></div>
+    <div class="ph p2" data-depth="20"><div class="float"><div class="device"><div class="scr">
+      <img src="Attendance-IMG/Teacher/Teacher_Dash.jpeg" alt="Teacher dashboard"/>
+    </div></div></div></div>
+    <div class="ph p3" data-depth="10"><div class="float"><div class="device"><div class="scr">
+      <img src="Attendance-IMG/Student/Student_Dashboard.jpg" alt="Student dashboard" fetchpriority="high"/>
+    </div></div></div></div>
+    <div class="ph p4" data-depth="20"><div class="float"><div class="device"><div class="scr">
+      <img src="Attendance-IMG/UNI_Admin/UNI_Admin_Dash.jpg" alt="University admin dashboard"/>
+    </div></div></div></div>
+    <div class="ph p5" data-depth="34"><div class="float"><div class="device"><div class="scr">
+      <img src="Attendance-IMG/College_Admin/College_Admin_Dash.jpeg" alt="College admin"/>
+    </div></div></div></div>
+  </div>
+  <div class="hero-fade"></div>
+</header>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><b data-count="4">0</b><span>Command Centers</span></div>
+    <div class="stat reveal" data-d="1"><b data-count="50">0</b><span>Modules &amp; Screens</span></div>
+    <div class="stat reveal" data-d="2"><b data-count="2500">0</b><span>Students per Tenant</span></div>
+    <div class="stat reveal" data-d="3"><b>Real-time</b><span>Sync · Push · Alerts</span></div>
+  </div>
+</section>
+
+<!-- ================= ROLES (sticky scrolly) ================= -->
+<section class="section roles" id="roles">
+  <div class="wrap">
+    <span class="tag reveal">One Platform · Four Worlds</span>
+    <h2 class="head reveal" data-d="1">Four command centers.<br/><span class="g">One Source of Truth.</span></h2>
+    <p class="lead reveal" data-d="2">CampusHub is Multi-Tenant By Design. The University Governs Everything; Every Role Below it Gets a Purpose-Built Cockpit.</p>
+
+    <div class="roles-grid" style="margin-top:30px;">
+      <div class="role-steps" id="roleSteps">
+
+        <article class="role-step" data-role="0">
+          <span class="role-num"><b>01</b> / UNIVERSITY ADMIN</span>
+          <h3>Run the <i>Entire University</i> From One Pane of Glass.</h3>
+          <p>Provision Colleges in Seconds, Allocate Teacher &amp; Student Capacity, Track Plan Usage and Invoices — With Live Limits and Upgrade Flows Powered by Razorpay.</p>
+          <ul class="role-feats">
+            <li>College Provisioning</li><li>Plan &amp; Billing</li><li>Capacity Limits</li><li>Invoices</li>
+          </ul>
+          <div class="role-mobile-shot"><div class="device"><div class="scr"><img loading="lazy" src="Attendance-IMG/UNI_Admin/UNI_Admin_Dash.jpg" alt="University admin"/></div></div></div>
+        </article>
+
+        <article class="role-step" data-role="1">
+          <span class="role-num"><b>02</b> / COLLEGE ADMIN</span>
+          <h3>Departments, People and Data — <i>Fully Automated.</i></h3>
+          <p>Bulk-Upload Students, Teachers and Marks via CSV. Export Everything to Excel. Manage Holidays, Timetables with Day Filters, and The Alumni Module — Without Touching a Spreadsheet Twice.</p>
+          <ul class="role-feats">
+            <li>Bulk CSV Upload</li><li>Excel Export</li><li>Holiday Calendar</li><li>Alumni Module</li>
+          </ul>
+          <div class="role-mobile-shot"><div class="device"><div class="scr"><img loading="lazy" src="Attendance-IMG/College_Admin/College_Admin_Dash.jpeg" alt="College admin"/></div></div></div>
+        </article>
+
+        <article class="role-step" data-role="2">
+          <span class="role-num"><b>03</b> / TEACHER</span>
+          <h3>Take Attendance in <i>Seconds, Not Minutes.</i></h3>
+          <p>One-Tap Attendance Per Lecture, Bulk Marks Import, Instant Notices to Every Student — and a Dashboard that Flags Missed Lectures Before they Become a Problem.</p>
+          <ul class="role-feats">
+            <li>1-Tap Attendance</li><li>Missed-Lecture Alerts</li><li>Marks Upload</li><li>Post Notices</li>
+          </ul>
+          <div class="role-mobile-shot"><div class="device"><div class="scr"><img loading="lazy" src="Attendance-IMG/Teacher/Teacher_Dash.jpeg" alt="Teacher dashboard"/></div></div></div>
+        </article>
+
+        <article class="role-step" data-role="3">
+          <span class="role-num"><b>04</b> / STUDENT</span>
+          <h3>Your Whole Semester, <i>In Your Pocket.</i></h3>
+          <p>Live Attendance Percentage, Marks the Moment They're Published, Today's Lectures, Notices and Timetable — Beautifully Personal, Always in Sync.</p>
+          <ul class="role-feats">
+            <li>Live Attendance %</li><li>Marks &amp; Results</li><li>My Timetable</li><li>Notice Board</li>
+          </ul>
+          <div class="role-mobile-shot"><div class="device"><div class="scr"><img loading="lazy" src="Attendance-IMG/Student/Student_Dashboard.jpg" alt="Student dashboard"/></div></div></div>
+        </article>
+      </div>
+
+      <div class="role-stage">
+        <div class="role-stage-inner">
+          <div class="role-stage-glow"></div>
+          <span class="role-orbit-tag" id="roleTag">UNI · ADMIN</span>
+          <div class="role-device device" id="roleDevice"><div class="scr">
+            <img class="show" loading="lazy" src="Attendance-IMG/UNI_Admin/UNI_Admin_Dash.jpg" alt=""/>
+            <img loading="lazy" src="Attendance-IMG/College_Admin/College_Admin_Dash.jpeg" alt=""/>
+            <img loading="lazy" src="Attendance-IMG/Teacher/Teacher_Dash.jpeg" alt=""/>
+            <img loading="lazy" src="Attendance-IMG/Student/Student_Dashboard.jpg" alt=""/>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="wrap">
+    <span class="tag reveal">App Features</span>
+    <h2 class="head reveal" data-d="1">Every Feature, With Real Screenshots</h2>
+    <p class="lead reveal" data-d="2">Select a Role to See the Actual Features and the Exact Screens from the Live CampusHub App.</p>
+
+    <!-- Role Tabs -->
+    <div class="feat-tabs reveal">
+      <button class="feat-tab" onclick="switchFeat('ua', this)">🏛️ University Admin</button>
+      <button class="feat-tab on" onclick="switchFeat('ca', this)">🎓 College Admin</button>
+      <button class="feat-tab" onclick="switchFeat('tc', this)">👨‍🏫 Teacher</button>
+      <button class="feat-tab" onclick="switchFeat('st', this)">🎒 Student</button>
+    </div>
+
+    <!-- ── UNIVERSITY ADMIN ── -->
+    <div class="feat-panel" id="fp-ua">
+      <div class="feat-bento ua-grid">
+
+        <div class="fcard wide">
+          <div class="fcard-img tall-img">
+            <img src="Attendance-IMG/UNI_Admin/UNI_Admin_Dash.jpg" alt="University Dashboard"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Dashboard</span>
+            <div class="fcard-ico">🏛️</div>
+            <div class="fcard-title">University Admin Dashboard</div>
+            <p class="fcard-desc">Trial/Subscription Timer, Live Counts of Colleges, Teachers, and Students. Quick-Action Buttons: Add College, View Invoices, Settings. 'Pay &amp; Continue' Always Visible for Upgrades.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/UNI_Admin/View_College.jpg" alt="College Management"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Colleges</span>
+            <div class="fcard-ico">🏫</div>
+            <div class="fcard-title">College Management</div>
+            <p class="fcard-desc">Add Colleges With Name, ID, Admin Credentials, and Quota. Edit, Update, Delete, or Tap Credentials to Share Login Details. All Colleges in One List View.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/UNI_Admin/Invoice.jpg" alt="Invoices"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Billing</span>
+            <div class="fcard-ico">💳</div>
+            <div class="fcard-title">Razorpay Billing &amp; Invoices</div>
+            <p class="fcard-desc">Pay via UPI, Cards, Net Banking, Wallets. Branded Invoice Auto-Generated After Every Payment. Full Invoice History with Date and Plan Filters for Accounting.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/UNI_Admin/Upgrade_Plan.jpg" alt="Quota Upgrade"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Quotas</span>
+            <div class="fcard-ico">📦</div>
+            <div class="fcard-title">Quota Upgrades</div>
+            <p class="fcard-desc">Hit your Limit? Pay Only for the Additional Teacher or Student slots Needed. Changes Reflected Instantly — no Full Plan Change Required. Real-Time Pricing Estimate as you Adjust.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/UNI_Admin/Setting_2.jpg" alt="Settings"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Settings</span>
+            <div class="fcard-ico">⚙️</div>
+            <div class="fcard-title">Settings &amp; Plan Management</div>
+            <p class="fcard-desc">View Current Plan Type, Expiry, and Usage Summary. Upgrade Plan, Change Subscription Duration (Monthly, 6-Month, Annual), View Bills, and Change Password.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Inquire/FreePlan_Total.jpg" alt="Free Trial"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Onboarding</span>
+            <div class="fcard-ico">🎁</div>
+            <div class="fcard-title">7-Day Free Trial</div>
+            <p class="fcard-desc">Full Access, No Card Required. Request Access From the Login Screen, Enter Quotas, Submit — Credentials Arrive by Email. All Data Preserved After Trial. Upgrade Anytime.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── COLLEGE ADMIN ── -->
+    <div class="feat-panel on" id="fp-ca">
+      <div class="feat-bento ca-grid">
+
+        <div class="fcard wide">
+          <div class="fcard-img tall-img">
+            <img src="Attendance-IMG/College_Admin/College_Admin_Dash.jpeg" alt="College Admin Dashboard"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Dashboard</span>
+            <div class="fcard-ico">🏠</div>
+            <div class="fcard-title">College Admin Dashboard</div>
+            <p class="fcard-desc">Quota Display (Used vs Allocated), Quick-Action Cards for Add Teacher and View Students, Bottom Navigation for Home, Students, Schedule, Teachers. Everything in 1–2 Taps.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/College_Admin/Student_Management.jpeg" alt="Student Management"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Students</span>
+            <div class="fcard-ico">👥</div>
+            <div class="fcard-title">Student Management</div>
+            <p class="fcard-desc">Full Roster With Search, Filters By Course/Semester/Division. Edit, Delete, Change Semester. Bulk Excel Import. Download PDF Report.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/College_Admin/Add_Timetable.jpg" alt="Timetable"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Schedule</span>
+            <div class="fcard-ico">🗓️</div>
+            <div class="fcard-title">Timetable Builder</div>
+            <p class="fcard-desc">Create Lecture and Lab Slots Per Division and Day. Assign Teacher, Room, and Time Independently. Color-Coded LEC / LAB Badges for Instant Identification.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/College_Admin/Add_Subject.jpg" alt="Subject Management"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Academics</span>
+            <div class="fcard-ico">📚</div>
+            <div class="fcard-title">Subject Management</div>
+            <p class="fcard-desc">Add Subjects With Code, Department, Semester, Credits, and Teacher Assignment. Auto-Linked to Attendance and Marks Modules.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/College_Admin/Alumini_Students.jpeg" alt="Alumni Directory"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Alumni</span>
+            <div class="fcard-ico">🎓</div>
+            <div class="fcard-title">Alumni Directory</div>
+            <p class="fcard-desc">Move Graduates to Alumni with One Action. Filter, Search, Download Official PDF Alumni Reports for Compliance and Ceremonies.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/College_Admin/Manage_Holiday.jpeg" alt="Holidays"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Holidays</span>
+            <div class="fcard-ico">🏖️</div>
+            <div class="fcard-title">Holiday Calendar</div>
+            <p class="fcard-desc">Declare Holidays with One Tap. All Lectures Auto-Hidden on That Day. Teacher and Student Dashboards show 'Holiday Today' Banner Automatically.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── TEACHER ── -->
+    <div class="feat-panel" id="fp-tc">
+      <div class="feat-bento tc-grid">
+
+        <div class="fcard wide">
+          <div class="fcard-img tall-img">
+            <img src="Attendance-IMG/Teacher/Teacher_Dash.jpeg" alt="Teacher Dashboard"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Dashboard</span>
+            <div class="fcard-ico">👨‍🏫</div>
+            <div class="fcard-title">Teacher Dashboard</div>
+            <p class="fcard-desc">Personalized Greeting, Lecture Stats (Total Today, Done, Left, Missed), Quick Actions for Attendance and Marks, and a Pending Attendance Section for all Lectures Awaiting Entry.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Teacher/Take_Attendance.jpeg" alt="Attendance Sheet"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Attendance</span>
+            <div class="fcard-ico">✅</div>
+            <div class="fcard-title">Take Attendance</div>
+            <p class="fcard-desc">Toggle Each Student Present/Absent. Review Summary Screen (Present, Absent totals). Save — Students Receive an Instant Push Notification. ✓ Done Badge Appears on the Lecture Card.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Teacher/Attendance_PDF.jpeg" alt="Schedule"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">PDF Reports</span>
+            <div class="fcard-ico">📋</div>
+            <div class="fcard-title">Attendance PDF Reports</div>
+            <p class="fcard-desc">Professional Branded PDF Per Session — Roll Numbers, Present/Absent, Attendance %. View, Download, or Share Directly from Within the App. Previous Attendance full History.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Teacher/Enter_Marks_Manual.jpeg" alt="Marks Upload"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Marks</span>
+            <div class="fcard-ico">📊</div>
+            <div class="fcard-title">Upload Marks</div>
+            <p class="fcard-desc">Manual Entry or Bulk CSV Upload for Internal, External, or Assignment Exams. Grade Badges (A+, A, B, F) Auto-Calculated. Students Notified Instantly. Marks PDF Auto-Generated.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Teacher/Post_Notice.jpg" alt="Post Notice"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Notices</span>
+            <div class="fcard-ico">📢</div>
+            <div class="fcard-title">Post Notices</div>
+            <p class="fcard-desc">Categories: General, Exam, Holiday, Assignment, Urgent. Target all Students or a Specific Division. Every Recipient Receives an Instant Push Notification.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Teacher/Teacher_TimeTable.jpeg" alt="Timetable"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Timetable</span>
+            <div class="fcard-ico">🗓️</div>
+            <div class="fcard-title">Personal Timetable</div>
+            <p class="fcard-desc">Only The Lectures Assigned to this Teacher. Day-By-Day with Subject, Class, Room, and Time. No Paper Schedules Needed. Today's Day Highlighted Automatically.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── STUDENT ── -->
+    <div class="feat-panel" id="fp-st">
+      <div class="feat-bento st-grid">
+
+        <div class="fcard wide">
+          <div class="fcard-img tall-img">
+            <img src="Attendance-IMG/Student/Student_Dashboard.jpg" alt="Student Dashboard"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Dashboard</span>
+            <div class="fcard-ico">🏠</div>
+            <div class="fcard-title">Student Dashboard</div>
+            <p class="fcard-desc">Personalized Greeting with Course, Division, Semester. Overall Attendance %, Total Subjects, Quick-Access Tiles. Today's Lectures with PENDING, LIVE (Animated), and DONE Badges in Real Time.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Student/Attendance.jpg" alt="Attendance View"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Attendance</span>
+            <div class="fcard-ico">📈</div>
+            <div class="fcard-title">My Attendance</div>
+            <p class="fcard-desc">Circular Progress Indicator for Overall %. Subject-Wise and Lab-Wise Breakdown. 'Good Standing' or 'At Risk' Badge. Push Notification the Moment Teacher Saves Attendance.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Student/Marks.jpg" alt="My Marks"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Marks</span>
+            <div class="fcard-ico">🎯</div>
+            <div class="fcard-title">My Marks</div>
+            <p class="fcard-desc">All Results by Subject — Exam Type, Score, Percentage, Grade. Color-Coded Progress Bars per Subject. Filter by Subject or Exam Type. Push Notification when Marks are Uploaded.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Student/TimeTable.jpg" alt="Timetable"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Schedule</span>
+            <div class="fcard-ico">📅</div>
+            <div class="fcard-title">My Timetable</div>
+            <p class="fcard-desc">Full Weekly Schedule with Day Selector (Mon–Sat). Today Highlighted with a Dot. Each Entry: Lecture No., Subject, Type (LEC/LAB), Room, and Time. LIVE Badge Animates on Active Lectures.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Student/Notice.jpg" alt="Notice Board"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Notices</span>
+            <div class="fcard-ico">📌</div>
+            <div class="fcard-title">Notice Board</div>
+            <p class="fcard-desc">All Teacher-Posted Notices in Chronological Order. Filter: All, General, Exam, Holiday. Color-Coded Left Borders per Category. Push Notification on Every New Notice.</p>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fcard-img">
+            <img src="Attendance-IMG/Student/Notification.jpg" alt="Notifications"/>
+          </div>
+          <div class="fcard-body">
+            <span class="fcard-tag">Notifications</span>
+            <div class="fcard-ico">🔔</div>
+            <div class="fcard-title">Notification Center</div>
+            <p class="fcard-desc">All Attendance, Marks &amp; Notice Alerts in One Hub. Last 20 From Past 7 Days. Swipe to Delete Individual Items. Tap Any Notification to Jump Directly to the Relevant Screen.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= HOW TO USE ================= -->
+<section class="section how-sec" id="how-to-use">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">Step-By-Step Guide</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">How to Use <span class="g">CampusHub</span></h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 50px;">Select Your Role and Follow the Steps. You'll be Live in Minutes.</p>
+
+    <div class="how-wrap reveal" data-d="1">
+      <!-- Role Tabs -->
+      <div class="how-tabs">
+        <button class="how-tab on" onclick="switchGuide('univ', this)">🏛️ University</button>
+        <button class="how-tab" onclick="switchGuide('college', this)">🎓 College</button>
+        <button class="how-tab" onclick="switchGuide('teacher', this)">👨‍🏫 Teacher</button>
+        <button class="how-tab" onclick="switchGuide('student', this)">🎒 Student</button>
+      </div>
+
+      <div class="how-content">
+        <!-- Steps Column -->
+        <div class="how-steps-col">
+
+          <!-- University -->
+          <div class="how-panel on" id="g-univ">
+            <div class="how-steps">
+              <div class="how-step">
+                <div class="how-num">01</div>
+                <div>
+                  <div class="how-stl">Tap "Request Access" on Login Screen</div>
+                  <p class="how-sd">Open the App → Tap "Request Access" → Choose the 7-Day Free Trial or a Paid Plan. No Payment Needed for Trial.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">02</div>
+                <div>
+                  <div class="how-stl">Enter University Details &amp; Set Quotas</div>
+                  <p class="how-sd">Fill in University Name, Gmail, and Choose the Number of Colleges, Teachers, and Students. Pricing Updates in Real Time.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">03</div>
+                <div>
+                  <div class="how-stl">Super Admin Activates Your Account</div>
+                  <p class="how-sd">The CampusHub Team Reviews and Activates Your Account — Usually Within a Few Minutes.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">04</div>
+                <div>
+                  <div class="how-stl">Receive Credentials via Email</div>
+                  <p class="how-sd">Username and Password Sent to Your Gmail. Log in Immediately — No Setup Wizard, No Waiting.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">05</div>
+                <div>
+                  <div class="how-stl">Add Colleges &amp; Allocate Quotas</div>
+                  <p class="how-sd">Tap "Add College" → Enter Name, ID, Quota. Share College Admin Credentials with Your Staff. Done.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">06</div>
+                <div>
+                  <div class="how-stl">Manage Billing Anytime</div>
+                  <p class="how-sd">Settings → Billing → Choose Monthly, 6-Month, or Annual. Pay via UPI/Card/Net Banking. Invoices Auto-Generated.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- College -->
+          <div class="how-panel" id="g-college">
+            <div class="how-steps">
+              <div class="how-step">
+                <div class="how-num">01</div>
+                <div>
+                  <div class="how-stl">Login with College Admin Credentials</div>
+                  <p class="how-sd">Use the Credentials Shared by Your University Admin. App Auto-Detects Your College Admin Role on Login.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">02</div>
+                <div>
+                  <div class="how-stl">Set Up Subjects</div>
+                  <p class="how-sd">Academics → Add Subject → Enter Code, Department, Semester, Credits, and Assign a Teacher.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">03</div>
+                <div>
+                  <div class="how-stl">Add Teachers</div>
+                  <p class="how-sd">Tap Teachers → Add Individuals or Bulk-Import via Excel Template. Teachers get Login Credentials Automatically.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">04</div>
+                <div>
+                  <div class="how-stl">Add Students</div>
+                  <p class="how-sd">Students → Add Individuals or Download the Excel Template → Fill Roll Numbers, Name, Division, Semester → Upload All at Once.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">05</div>
+                <div>
+                  <div class="how-stl">Build the Timetable</div>
+                  <p class="how-sd">Timetable → Select Division and Day → Add Lecture/Lab Slots → Assign Teacher, Room, and Time. LEC and LAB Color-Coded.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">06</div>
+                <div>
+                  <div class="how-stl">Manage Holidays &amp; Alumni</div>
+                  <p class="how-sd">Declare a Holiday — Timetable Auto-Hides for that Day. Move Graduating Students to Alumni with One Action.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher -->
+          <div class="how-panel" id="g-teacher">
+            <div class="how-steps">
+              <div class="how-step">
+                <div class="how-num">01</div>
+                <div>
+                  <div class="how-stl">Login with Your Credentials</div>
+                  <p class="how-sd">Use Credentials Shared by Your College Admin. App Auto-Routes you to the Teacher Portal.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">02</div>
+                <div>
+                  <div class="how-stl">View Today's Assigned Lectures</div>
+                  <p class="how-sd">Dashboard Shows Only Your Lectures — Subject, Room, Time, Division. Pending Attendance Section Highlights what's Due.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">03</div>
+                <div>
+                  <div class="how-stl">Mark Attendance</div>
+                  <p class="how-sd">Tap a Lecture → Toggle Each Student Present/Absent → Review Summary → Tap Save. Students Notified Instantly via Push Notification.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">04</div>
+                <div>
+                  <div class="how-stl">Download Attendance PDF</div>
+                  <p class="how-sd">After Saving, Tap the PDF Icon → Professional Report with Roll Numbers, Status, and Percentage. Share Directly From the App.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">05</div>
+                <div>
+                  <div class="how-stl">Upload Marks</div>
+                  <p class="how-sd">Marks → Select Subject → Enter Manually or Download CSV Template → Fill Scores → Upload. Choose Internal / External / Assignment.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">06</div>
+                <div>
+                  <div class="how-stl">Post a Notice</div>
+                  <p class="how-sd">Tap Notice Board → Select Category (General / Exam / Holiday / Assignment / Urgent) → Choose All Students or Specific Division → Post.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student -->
+          <div class="how-panel" id="g-student">
+            <div class="how-steps">
+              <div class="how-step">
+                <div class="how-num">01</div>
+                <div>
+                  <div class="how-stl">Login with Your Credentials</div>
+                  <p class="how-sd">Credentials Shared by College Admin. App Detects Student Role and Loads Your Personal Dashboard.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">02</div>
+                <div>
+                  <div class="how-stl">Check Today's Timetable</div>
+                  <p class="how-sd">Dashboard Shows Today's Lectures with PENDING, LIVE (Animated Red Badge when in Session), and DONE Badges.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">03</div>
+                <div>
+                  <div class="how-stl">Track Your Attendance</div>
+                  <p class="how-sd">My Attendance → Circular Progress Ring for Overall % → Scroll for Subject-wise and Lab-wise Breakdown. "Good Standing" or "At Risk" Badge.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">04</div>
+                <div>
+                  <div class="how-stl">View Your Marks</div>
+                  <p class="how-sd">My Marks → All Results by Subject, Exam Type, Score, Percentage, Grade. Color-Coded Bars. Filter by Subject or Exam Type.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">05</div>
+                <div>
+                  <div class="how-stl">Read the Notice Board</div>
+                  <p class="how-sd">Tap Notices → See All Announcements. Filter by General, Exam, Holiday, Assignment. Color-Coded Borders Per Category.</p>
+                </div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">06</div>
+                <div>
+                  <div class="how-stl">Manage Notifications</div>
+                  <p class="how-sd">Bell Icon → Last 20 Alerts From 7 days. Swipe to Dismiss. Tap Any Notification to Jump Directly to That Screen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Phone Preview Column -->
+        <div class="how-screens" id="howScreens">
+          <div class="how-glow"></div>  
+          <div class="how-phone-wrap">
+            <div class="how-phone side-phone">
+              <div class="device"><div class="scr">
+                <img id="howSide" src="Attendance-IMG/UNI_Admin/View_College.jpg" alt=""/>
+              </div></div>
+            </div>
+            <div class="how-phone main-phone">
+              <div class="device"><div class="scr">
+                <img id="howMain" loading="lazy" src="Attendance-IMG/UNI_Admin/UNI_Admin_Dash.jpg" alt=""/>
+              </div></div>
+            </div>
+          </div>
+          <div class="how-role-badge" id="howBadge">🏛️ University Admin</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3D GALLERY ================= -->
+<section class="section gal" id="gallery">
+  <div class="wrap" style="text-align:center;">
+    <span class="tag reveal" style="justify-content:center;">Gallery</span>
+    <h2 class="head reveal" data-d="1">Step Inside <span class="g">The App.</span></h2>
+    <p class="lead reveal" data-d="2" style="margin:0 auto;">A Living Carousel of Real Production Screens. Drag it. Spin it. Explore it.</p>
+  </div>
+  <div class="car-zone" id="carZone">
+    <div class="car-floor"></div>
+    <div class="car-stage" id="carStage"></div>
+  </div>
+  <div class="car-nav">
+    <button class="car-btn" id="carPrev" aria-label="Previous">←</button>
+    <button class="car-btn" id="carNext" aria-label="Next">→</button>
+  </div>
+  <p class="car-hint">Drag · Scroll · or Use the Arrows</p>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="section pricing-sec" id="pricing">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">Pricing</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">Transparent. <span class="g">Usage-Based.</span></h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 60px;">Pay for Exactly what Your Institution Needs. Scales with Colleges, Teachers, and Students.</p>
+
+    <div class="pgrid reveal">
+      <div class="pcard">
+        <div class="pcard-icon">📅</div>
+        <div class="pname">Monthly</div>
+        <p class="pdesc">Flexible, Month-To-Month Access</p>
+        <div class="pprice">Standard <span>Rates</span></div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> ₹3,000 Per College / Month</li>
+          <li><span class="ck">✓</span> ₹50 Per Teacher / Month</li>
+          <li><span class="ck">✓</span> ₹10 Per Student / Month</li>
+          <li><span class="ck">✓</span> All Features Included</li>
+          <li><span class="ck">✓</span> Quota Upgrades Anytime</li>
+        </ul>
+        <a href="#calc" class="pbtn pbo">Estimate Cost ↓</a>
+      </div>
+
+      <div class="pcard pcard-feat">
+        <div class="pfeatag">Most Popular</div>
+        <div class="pcard-icon">⭐</div>
+        <div class="pname">6-Month Plan</div>
+        <p class="pdesc">Half-Year Commitment, Real Savings</p>
+        <div class="pprice">5% <span>Off Total</span></div>
+        <div class="psave">Save 5% On Your Bill</div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> ₹3,000 Per College / Month</li>
+          <li><span class="ck">✓</span> ₹50 Per Teacher / Month</li>
+          <li><span class="ck">✓</span> ₹10 Per Student / Month</li>
+          <li><span class="ck">✓</span> All Features Included</li>
+          <li><span class="ck">✓</span> Priority Support</li>
+        </ul>
+        <a href="#calc" class="pbtn pbp">Estimate Cost ↓</a>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-icon">🏆</div>
+        <div class="pname">Annual Plan</div>
+        <p class="pdesc">Best Value for Established Institutions</p>
+        <div class="pprice">10% <span>Off Total</span></div>
+        <div class="psave">Save 10% On Your Bill</div>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span> ₹3,000 Per College / Month</li>
+          <li><span class="ck">✓</span> ₹50 Per Teacher / Month</li>
+          <li><span class="ck">✓</span> ₹10 Per Student / Month</li>
+          <li><span class="ck">✓</span> All Features Included</li>
+          <li><span class="ck">✓</span> Lowest Per-Month Cost</li>
+        </ul>
+        <a href="#calc" class="pbtn pbo">Estimate Cost ↓</a>
+      </div>
+    </div>
+
+    <div class="trial-banner reveal">
+      <div style="font-size:2rem;">🎁</div>
+      <h3>7-Day Free Trial — No Card Required</h3>
+      <p>Full Feature Access. All Data Preserved After Trial — Upgrade Anytime to Reactivate Instantly.</p>
+      <a href="#access" class="btn-hero" style="display:inline-flex;margin-top:6px;">Start Free Trial Today</a>
+    </div>
+
+    <div class="calc-wrap reveal" id="calc">
+      <div class="calc-head">
+        <span class="tag" style="margin-bottom:6px;">Cost Estimator</span>
+        <h3>Know Your Cost Before You Commit</h3>
+        <p>Adjust the Numbers to Get an Instant Estimate for Your Institution.</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <div class="calc-label"><strong>Colleges</strong><small>₹3,000 Each / Month</small></div>
+          <input class="calc-input" type="number" id="cC" value="2" min="0" oninput="calcNow()"/>
+          <div class="calc-amt" id="dC">₹6,000</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-label"><strong>Teachers</strong><small>₹50 Each / Month</small></div>
+          <input class="calc-input" type="number" id="cT" value="20" min="0" oninput="calcNow()"/>
+          <div class="calc-amt" id="dT">₹1,000</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-label"><strong>Students</strong><small>₹10 Each / Month</small></div>
+          <input class="calc-input" type="number" id="cS" value="200" min="0" oninput="calcNow()"/>
+          <div class="calc-amt" id="dS">₹2,000</div>
+        </div>
+        <div class="calc-divider"></div>
+        <div class="calc-total-row">
+          <div>
+            <div class="calc-total-label">Monthly Total</div>
+            <div class="calc-total-sub">Before Plan Discounts</div>
+          </div>
+          <div class="calc-total-amt" id="dTot">₹9,000</div>
+        </div>
+        <div class="calc-plans">
+          <div class="calc-plan">
+            <div class="calc-plan-label">6-Month (5% Off)</div>
+            <div class="calc-plan-amt" id="d6">₹51,300</div>
+          </div>
+          <div class="calc-plan">
+            <div class="calc-plan-label">Annual (10% Off)</div>
+            <div class="calc-plan-amt calc-plan-green" id="dA">₹97,200</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq-sec" id="faq">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">FAQ</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">Frequently Asked <span class="g">Questions</span></h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 50px;">Everything you Need to Know Before Getting Started.</p>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is CampusHub and who is it for?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">CampusHub is a Mobile-First, Multi-Tenant Academic Management Platform for Universities, Colleges, Teachers, and Students. It Replaces Paper-Based Processes — Attendance Registers, Mark Sheets, Notice Boards — with a Real-Time Digital System.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is the 7-Day Free Trial Completely Free? No Credit Card?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — Completely Free, No Credit Card Required. Full Access to Every Feature For 7 Days. All Data is Preserved After the Trial Ends — Upgrade Anytime to Reactivate Instantly.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How does the University → College → Teacher/Student Hierarchy Work?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Super Admin Approves Universities. University Admin Adds Colleges and Allocates Quotas. College Admin Manages Teachers, Students, Timetables, and Subjects. Teachers Mark Attendance and upload marks. Students see live attendance, marks, and receive push notifications. Every layer is fully isolated and secure.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What Happens if a College Exceeds its Teacher or Student Quota?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">The System Blocks Adding More Users Once the Quota is Hit. The University Admin Can Purchase Additional Slots Through Razorpay — Only Pay for Extra Slots, Not a Whole New Plan. Changes Reflected Instantly.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I Import Students and Teachers in Bulk?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes — Excel/CSV Bulk Import for Both. Download the Pre-Formatted Template, Fill it in, Upload — All Rows Processed at Once. Teachers can also Download Pre-Filled Attendance/Marks CSVs, Update Offline, and Re-Upload.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What Payment Methods are Supported?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Billing via Razorpay — Supports UPI (PhonePe, GPay, Paytm), Credit/Debit Cards, Net Banking, and Digital Wallets. A Branded Invoice is Auto-Generated after Every Payment.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is the App Available on iOS?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Currently Launching on Android (Google Play). iOS Support is on The Roadmap. University Admins also Have Access to a Web-Based Dashboard for Managing Colleges, Quotas, and Billing From Desktop.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How Secure is the Data?<span class="faq-ico">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Built on Firebase Firestore with Strict Per-Institution Data Isolation. Each University and College is in its Own Data Silo. Role-Based Access Control — Teachers Only See Their Students, College Admins Only Manage Their College. All Data Encrypted in Transit and at Rest.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FEEDBACK ================= -->
+<section class="section contact-sec" id="contact">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">Contact &amp; Feedback</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">
+      Got a Question?<br/><span class="g">We're Listening.</span>
+    </h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 60px;">
+      Whether it's a Feature Request, a Bug Report, a Billing Question, or just Feedback — Send it our way. We Personally Read and Reply to Every Message.
+    </p>
+
+    <div class="contact-grid reveal" data-d="1">
+
+      <!-- Contact Info Cards -->
+      <div class="contact-info">
+        <div class="cinfo-card">
+          <div class="cinfo-ico">📧</div>
+          <div>
+            <div class="cinfo-label">Email Us</div>
+            <a href="mailto:campushubmain@gmail.com" class="cinfo-val">campushubmain@gmail.com</a>
+            <div class="cinfo-note">We Reply Within 24 Hours</div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-ico">🎁</div>
+          <div>
+            <div class="cinfo-label">Try For Free</div>
+            <div class="cinfo-val">7-Day Free Trial</div>
+            <div class="cinfo-note">No Credit Card · Full Access</div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-ico">📱</div>
+          <div>
+            <div class="cinfo-label">Download App</div>
+            <div class="cinfo-val">Google Play Store</div>
+            <div class="cinfo-note">Android · iOS Coming Soon</div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-ico">⏱️</div>
+          <div>
+            <div class="cinfo-label">Response Time</div>
+            <div class="cinfo-val">Within 24 Hours</div>
+            <div class="cinfo-note">Mon–Sat, 9am–7pm IST</div>
+          </div>
+        </div>
+
+        <div class="cinfo-notice">
+          <div class="cinfo-notice-icon">💡</div>
+          <div>
+            <strong>Quick Tip:</strong> For Faster Help, Mention your University Admin Email and the Issue you're Facing. We can Look it up Instantly.
+          </div>
+        </div>
+
+        <!-- Connect Dock -->
+        <div class="connect-dock">
+          <h4 class="dock-title">📲 Connect With Us</h4>
+          <p class="dock-subtitle">Tap to Reach us Instantly</p>
+          <div class="dock-icons">
+            <a href="https://instagram.com/campushub.app" target="_blank" rel="noopener" class="dock-icon dock-insta" data-tip="Instagram">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://wa.me/919328766897" target="_blank" rel="noopener" class="dock-icon dock-whatsapp" data-tip="WhatsApp">
+              <svg viewBox="0 0 24 24">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 1.67c4.55 0 8.25 3.7 8.25 8.24 0 4.54-3.7 8.24-8.25 8.24-1.6 0-3.16-.46-4.5-1.32l-.32-.2-3.12.82.83-3.04-.21-.32a8.18 8.18 0 0 1-1.27-4.38c0-4.54 3.71-8.24 8.27-8.24z"></path>
+              </svg>
+            </a>
+            <a href="mailto:campushubmain@gmail.com" class="dock-icon dock-email" data-tip="Email">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Form -->
+      <div class="feedback-form-wrap">
+        <div class="feedback-form-card">
+          <div class="form-header">
+            <h3>Send Us a Message</h3>
+            <p>Questions, Feedback, Feature Requests — Anything Goes.</p>
+          </div>
+
+          <!-- Status messages -->
+          <div class="form-status success" id="formSuccess" style="display:none;">
+            <span>✅</span>
+            <div>
+              <strong>Message sent!</strong>
+              <p>Thank You For Reaching Out. We'll Get Back to You Within 24 Hours.</p>
+            </div>
+          </div>
+          <div class="form-status error" id="formError" style="display:none;">
+            <span>❌</span>
+            <div>
+              <strong>Sending Failed.</strong>
+              <p>Please try Emailing us Directly at <a href="mailto:campushubmain@gmail.com">campushubmain@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="form-body" id="formBody">
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="fb_name">Your Name <span class="req">*</span></label>
+                <input type="text" id="fb_name" placeholder="Rahul Sharma" autocomplete="name" required/>
+              </div>
+              <div class="form-group">
+                <label for="fb_email">Email Address <span class="req">*</span></label>
+                <input type="email" id="fb_email" placeholder="rahul@university.edu" autocomplete="email" required/>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="fb_role">Your Role</label>
+                <select id="fb_role">
+                  <option value="">— Select Your Role —</option>
+                  <option value="University Admin">University Admin</option>
+                  <option value="College Admin">College Admin</option>
+                  <option value="Teacher">Teacher</option>
+                  <option value="Student">Student</option>
+                  <option value="Evaluating / Decision Maker">Evaluating / Decision Maker</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fb_type">Message Type</label>
+                <select id="fb_type">
+                  <option value="">— Select Type —</option>
+                  <option value="General Feedback">💬 General Feedback</option>
+                  <option value="Feature Request">✨ Feature Request</option>
+                  <option value="Bug Report">🐛 Bug Report</option>
+                  <option value="Billing / Pricing Query">💳 Billing / Pricing Query</option>
+                  <option value="Trial / Onboarding Help">🎁 Trial / Onboarding Help</option>
+                  <option value="Partnership Inquiry">🤝 Partnership Inquiry</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fb_subject">Subject <span class="req">*</span></label>
+              <input type="text" id="fb_subject" placeholder="e.g. Bulk CSV upload not working for 500+ students" required/>
+            </div>
+
+            <div class="form-group">
+              <label for="fb_msg">Your Message <span class="req">*</span></label>
+              <textarea id="fb_msg" rows="5" placeholder="Describe your feedback, question, or issue in detail. The more context you give, the faster we can help." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="fb_rating">Overall Rating (optional)</label>
+              <div class="star-rating" id="starRating">
+                <button type="button" class="star" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star" data-val="5" aria-label="5 stars">★</button>
+              </div>
+              <span class="rating-label" id="ratingLabel">Click to Rate</span>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" type="button" onclick="submitFeedback()">
+              <span class="submit-text">Send Message</span>
+              <span class="submit-arrow">→</span>
+              <span class="submit-spinner" style="display:none;">⏳</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT US ================= -->
+<section class="section about-sec" id="about">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">About Us</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">
+      Built by Educators.<br/><span class="g">For Every Campus.</span>
+    </h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 60px;">
+      CampusHub was Born out of Frustration with Paper Registers, Scattered WhatsApp Messages, and Zero Real-Time Visibility into what's Happening on Campus. We Set out to Build the Operating System that Universities Always Deserved.
+    </p>
+
+    <div class="about-grid reveal" data-d="1">
+
+      <div class="about-story">
+        <div class="about-block">
+          <div class="about-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To Digitize Every Touchpoint of University Life — Attendance, Marks, Timetables, Notices, and Billing — Into One Unified, Real-Time Ecosystem that Works for Every Role on Campus.</p>
+        </div>
+        <div class="about-block">
+          <div class="about-icon">💡</div>
+          <h3>The Problem We Solved</h3>
+          <p>Colleges Still Run on Paper Registers, Excel Sheets, and WhatsApp Groups. Teachers Waste 20 Minutes per Lecture on Manual Attendance. Students Have Zero Visibility into their Own Academic Data. CampusHub Fixes All of That.</p>
+        </div>
+        <div class="about-block">
+          <div class="about-icon">🚀</div>
+          <h3>Where We're Headed</h3>
+          <p>iOS Support, Analytics Dashboards for University Management, AI-Powered Attendance Insights, and Integrations with National Academic Portals — We're Building the Full Campus OS, One Feature At a Time.</p>
+        </div>
+      </div>
+
+      <div class="about-values">
+        <div class="about-val-card">
+          <span class="val-num">01</span>
+          <h4>Real-Time First</h4>
+          <p>Every Action — Attendance Marked, Marks Uploaded, Notice Posted — Reflects Instantly Across Every Device, Every Role, Every Time.</p>
+        </div>
+        <div class="about-val-card">
+          <span class="val-num">02</span>
+          <h4>Privacy By Design</h4>
+          <p>Each University is a Fully Isolated Data Silo. Teachers see Only Their Students. Admins see Only Their College. No Data Ever Crosses Tenants.</p>
+        </div>
+        <div class="about-val-card">
+          <span class="val-num">03</span>
+          <h4>Built For Bharat</h4>
+          <p>INR Pricing, Razorpay Integration, UPI Support, and a UI That Works on Mid-Range Android Devices. CampusHub is Designed for Indian Institutions First.</p>
+        </div>
+        <div class="about-val-card">
+          <span class="val-num">04</span>
+          <h4>Usage-Based Pricing</h4>
+          <p>Pay Only for What You Use — Colleges, Teachers, Students. No Hidden Fees. No Bloated Enterprise Contracts. Scale up or Down Anytime.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Platform Links Grid -->
+    <div class="platform-links reveal" data-d="2">
+      <span class="tag" style="justify-content:center;display:flex;margin-bottom:28px;">Quick Navigation</span>
+      <div class="plinks-grid">
+        <a class="plink-card" href="#roles">
+          <span class="plink-ico">🏛️</span>
+          <span class="plink-title">Platform Overview</span>
+          <span class="plink-sub">4 Command Centers Explained</span>
+        </a>
+        <a class="plink-card" href="#features">
+          <span class="plink-ico">✨</span>
+          <span class="plink-title">All Features</span>
+          <span class="plink-sub">Real Screenshots, Every Module</span>
+        </a>
+        <a class="plink-card" href="#gallery">
+          <span class="plink-ico">🖼️</span>
+          <span class="plink-title">App Gallery</span>
+          <span class="plink-sub">Live Production Screens</span>
+        </a>
+        <a class="plink-card" href="#pricing">
+          <span class="plink-ico">💰</span>
+          <span class="plink-title">Pricing</span>
+          <span class="plink-sub">Transparent, Usage-Based</span>
+        </a>
+        <a class="plink-card" href="#faq">
+          <span class="plink-ico">❓</span>
+          <span class="plink-title">FAQ</span>
+          <span class="plink-sub">Common Questions Answered</span>
+        </a>
+        <a class="plink-card" href="#contact">
+          <span class="plink-ico">💬</span>
+          <span class="plink-title">Contact &amp; Feedback</span>
+          <span class="plink-sub">We Read Every Message</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= GET THE APP — PLATFORMS ================= -->
+<section class="section access-sec" id="access">
+  <div class="wrap">
+    <span class="tag reveal" style="justify-content:center;display:flex;">Get The App</span>
+    <h2 class="head reveal" data-d="1" style="text-align:center;">Available On <span class="g">Every Platform</span></h2>
+    <p class="lead reveal" data-d="2" style="text-align:center;margin:0 auto 50px;">
+      Download the Android App Today. Our Web Dashboard and iOS App are Currently Under Development and will be Available Soon.
+    </p>
+
+    <!-- USER GUIDE CARD -->
+    <div class="guide-card reveal">
+      <div class="guide-card-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+
+      <div class="guide-card-body">
+        <div class="guide-card-label">Official Documentation</div>
+        <h3>CampusHub User Guide</h3>
+        <p>Complete Step-By-Step Guide for Students, Teachers &amp; College Admins. Learn Every Feature — Attendance, Marks, Timetable, Notices — in Minutes.</p>
+        <div class="guide-pills">
+          <span class="guide-pill">🎓 College Admin</span>
+          <span class="guide-pill">👨‍🏫 Teacher</span>
+          <span class="guide-pill">🎒 Student</span>
+          <span class="guide-pill">5 Sections</span>
+          <span class="guide-pill">PDF Format</span>
+        </div>
+        <a href="CampusHub_User_Guide.pdf" download class="guide-dl-btn">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download User Guide
+        </a>
+      </div>
+
+      <div class="guide-card-stats">
+        <div class="guide-stat">
+          <div class="guide-stat-ico green">📋</div>
+          <div class="guide-stat-text">
+            <strong>5 Sections</strong>
+            <span>Complete Coverage</span>
+          </div>
+        </div>
+        <div class="guide-stat">
+          <div class="guide-stat-ico blue">⚡</div>
+          <div class="guide-stat-text">
+            <strong>Quick Start</strong>
+            <span>Live in Minutes</span>
+          </div>
+        </div>
+        <div class="guide-stat">
+          <div class="guide-stat-ico violet">📱</div>
+          <div class="guide-stat-text">
+            <strong>All 3 Roles</strong>
+            <span>Admin · Teacher · Student</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform-grid">
+
+      <!-- Android APK -->
+      <div class="platform-card platform-android reveal" id="android-apk" data-d="1">
+        <div class="platform-icon">
+          <svg viewBox="0 0 24 24" fill="#3DDC84">
+            <path d="M17.6 9.48l1.84-3.18a.41.41 0 1 0-.71-.41l-1.88 3.24A11.43 11.43 0 0 0 12 8.08c-1.7 0-3.3.37-4.84 1.05L5.28 5.89a.41.41 0 1 0-.71.41l1.84 3.18C3.85 10.83 2 13.3 2 16.2h20c0-2.9-1.85-5.37-4.4-6.72zM8.8 13.3a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm6.4 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/>
+          </svg>
+        </div>
+        <h3>Android App</h3>
+        <p>Direct APK Download — Install in Seconds, No Play Store Needed.</p>
+
+        <div class="download-counter" id="downloadCounter">
+          <span class="dl-icon">🔥</span>
+          <span><b id="downloadCount">0</b> People Already Downloaded</span>
+        </div>
+
+        <a href="CampusHub.apk" download class="platform-btn" id="apkDownloadBtn">
+          <span>Download APK</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+
+      <!-- iOS Coming Soon -->
+      <div class="platform-card platform-ios reveal" data-d="2">
+        <div class="platform-icon">
+          <svg viewBox="0 0 24 24" fill="var(--violet)">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+        </div>
+        <h3>iOS App</h3>
+        <p>Our Team is Actively Working on it — Full Feature Parity with Android, Coming Soon.</p>
+        <div class="ios-progress">
+          <div class="ios-progress-track"><div class="ios-progress-fill"></div></div>
+          <small>In Development</small>
+        </div>
+        <span class="platform-badge"><span class="dot"></span> Coming Soon</span>
+      </div>
+
+      <!-- Web App -->
+      <div class="platform-card platform-web reveal" data-d="3">
+        <div class="platform-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <h3>Web App</h3>
+        <p>Browser-Based Dashboard for Admins — Manage Your College From Any Desktop, No Install Needed.</p>
+        <div class="ios-progress">
+          <div class="ios-progress-track"><div class="ios-progress-fill"></div></div>
+          <small>In Development</small>
+        </div>
+        <span class="platform-badge"><span class="dot"></span> Coming Soon</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-glow"></div>
+  <div class="foot-line"></div>
+
+  <div class="foot-top">
+
+    <!-- Brand Column -->
+    <div class="foot-brand">
+      <div class="foot-logo">
+        <div class="foot-cube">CH</div>
+        <div class="foot-logo-text">Campus<em>Hub</em></div>
+      </div>
+      <p class="foot-tagline">The Operating System for University Life. Attendance, Marks, Timetables &amp; Billing — Real-Time, in Your Pocket.</p>
+
+      <div class="foot-status">
+        <span class="status-dot"></span>
+        All Systems Operational
+      </div>
+
+      <a class="foot-cta-mini" href="#android-apk">
+        Get the App
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+          <path d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </a>
+
+      <div class="foot-socials">
+        <a class="soc-btn" href="https://instagram.com/campushub.app" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a class="soc-btn" href="https://wa.me/919328766897" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 1.67c4.55 0 8.25 3.7 8.25 8.24 0 4.54-3.7 8.24-8.25 8.24-1.6 0-3.16-.46-4.5-1.32l-.32-.2-3.12.82.83-3.04-.21-.32a8.18 8.18 0 0 1-1.27-4.38c0-4.54 3.71-8.24 8.27-8.24z"/>
+          </svg>
+        </a>
+        <a class="soc-btn" href="mailto:campushubmain@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Platform Column -->
+    <div class="foot-col">
+      <h5>Platform</h5>
+      <ul>
+        <li><a href="#roles">University Admin</a></li>
+        <li><a href="#roles">College Admin</a></li>
+        <li><a href="#roles">Teacher Portal</a></li>
+        <li><a href="#roles">Student Portal</a></li>
+        <li><a href="#gallery">App Gallery</a></li>
+      </ul>
+    </div>
+
+    <!-- Features Column -->
+    <div class="foot-col">
+      <h5>Features</h5>
+      <ul>
+        <li><a href="#features">Attendance</a></li>
+        <li><a href="#features">Marks &amp; Results</a></li>
+        <li><a href="#features">Timetable</a></li>
+        <li><a href="#features">Notice Board</a></li>
+        <li><a href="#features">Bulk CSV Import</a></li>
+      </ul>
+    </div>
+
+    <!-- Company Column -->
+    <div class="foot-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#access">Free Trial</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2026 <span>CampusHub</span>. Unauthorized Copying of Our App, Website, Design, or Content May Lead to Legal Action.</p>
+
+    <div class="foot-badges">
+      <span class="foot-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Firebase Secured
+      </span>
+      <span class="foot-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        99.9% Uptime
+      </span>
+      <span class="foot-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        Multi-Tenant
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
